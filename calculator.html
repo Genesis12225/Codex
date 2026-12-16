@@ -4,68 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JS Calculator</title>
-    <link rel="stylesheet" href="vendor.css">
-    <link rel="stylesheet" href="styles.css">
-    <script src="modernizr.js"></script>
-    <script defer src="all.min.js"></script>
 </head>
 
 <body style="background-color: antiquewhite;">
+
     <h1 style="text-align: center;">Javascript Calculator</h1>
-    <div>
-        <h4 style="background-color: antiquewhite; margin: auto;">Pseudo Code To Debug:</h4>
-        <img src="pseudocode.png" alt="Debug Problem" style="margin: auto; margin-right: 100%;">
-        <div>
-            <h3>Fix Pseudocode</h3>
-            <img src="pseudo_code01.png"alt="Debug Problem" style="margin: auto; margin-right: auto;">
 
-        </div>
+    <h3 style="text-align:center;">MPG Calculator</h3>
+    <div style="text-align:center;">
+        <img src="calculator_logo.png" alt="Calculator Logo" width="120">
     </div>
-    <div class="calculator-container" style="background-color: antiquewhite;">
-<img 
-<h2 style="text-align: center; font-size: large;">MPG Calculator</h2>
-<div style="text-align: center;"><img src="calculator_logo.png" alt="Calculator Logo" width="120"></div>
-        <label for="milesTraveled">Miles Travel?:</label>
-        <input type="number" id="miles" placeholder="Miles Traveled" min="0">
 
-        <label for="gallonsUsed">Gallons of Gas:</label>
-        <input type="number" id="gallons" placeholder="Gallons of Gas Use" min="0" step="0.1">
-        
-        <button id="calculateBtn" style="background-color: antiquewhite;">Calculate MPG</button>
-        <div id="result"></div>
-        <!--Script-->
-        <script>
-            document.getElementById("calculateBtn").addEventListener("click", function() {
-                const miles = parseFloat(document.getElementById("miles").value);
-                const gallons = parseFloat(document.getElementById("gallons").value);
-                const resultBox = document.getElementById("result");
-        
-               //It is what will show if the person does not write a valid number for miles or gallons
-                if (isNaN(miles) || miles <= 0) {
-                    resultBox.textContent = "Please enter a valid number of miles.";
-                    resultBox.className = "error";
-                    return;
-                }
-        
-                if (isNaN(gallons) || gallons <= 0) {
-                    resultBox.textContent = "Please enter a valid number of gallons.";
-                    resultBox.className = "error";
-                    return;
-                }
-        
-                
-                const mpg = miles / gallons;
-        
-                resultBox.textContent = "Miles per gallon: " + mpg.toFixed(2)
-                resultBox.className = "success";
-            });
-        </script>
-        <button style="background-color: antiquewhite; color: black; padding: 0%;"><a href="class_projects.html" style="color: black;">Go Back to Projects</a></button>
-    </div>
-    
+    <label for="miles">Miles Traveled:</label>
+    <input type="number" id="miles" placeholder="Miles Traveled" min="0">
+
+    <label for="gallons">Gallons of Gas:</label>
+    <input type="number" id="gallons" placeholder="Gallons of Gas Used" min="0" step="0.1">
+
+    <button id="calculateBtn" style="background-color: antiquewhite;">Calculate MPG</button>
+
+    <div id="result"></div>
+
+    <script>
+        document.getElementById("calculateBtn").addEventListener("click", function() {
+            const miles = parseFloat(document.getElementById("miles").value);
+            const gallons = parseFloat(document.getElementById("gallons").value);
+            const resultBox = document.getElementById("result");
+
+            if (isNaN(miles) || miles <= 0) {
+                resultBox.textContent = "Please enter a valid number of miles.";
+                resultBox.className = "error";
+                return;
+            }
+
+            if (isNaN(gallons) || gallons <= 0) {
+                resultBox.textContent = "Please enter a valid number of gallons.";
+                resultBox.className = "error";
+                return;
+            }
+
+            const mpg = miles / gallons;
+            resultBox.textContent = "Miles per gallon: " + mpg.toFixed(2);
+            resultBox.className = "success";
+        });
+    </script>
+
+    <button style="background-color: antiquewhite;">
+        <a href="class_projects.html" style="color: black;">Go Back to Projects</a>
+    </button>
 
 </body>
-<script src="jquery-3.5.0.min.js"></script>
-<script src="plugins.js"></script>
-<script src="main.js"></script>
 </html>
